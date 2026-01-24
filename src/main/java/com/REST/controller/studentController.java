@@ -1,24 +1,20 @@
 package com.REST.controller;
 
+import com.REST.dto.AddStudentDto;
 import com.REST.dto.Studentdto;
-import com.REST.entity.Student;
-import com.REST.repository.StudentRepository;
 import com.REST.service.StudentService;
-import com.REST.service.impl.StudentServiceImpl;
-import freemarker.ext.beans.TemplateAccessible;
-import lombok.AllArgsConstructor;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
 
-import javax.swing.text.html.HTML;
 import java.util.List;
 
 @RestController
 @Controller
+
+//@RequiredArgsConstructor
 //@AllArgsConstructor
 
 public class studentController {
@@ -33,17 +29,26 @@ public class studentController {
     // get all students
 
     @GetMapping("/students")
-    private List<Studentdto> getStudent() {
+    private ResponseEntity<List<Studentdto> > getStudent() {
         System.out.println("tomcat server running on port" + 4040);
-        return studentService.getAllStudents();
+//        return ResponseEntity.ok(studentService.getAllStudents());
+        return ResponseEntity.status(HttpStatus.OK).body(studentService.getAllStudents());
     }
 
 
     // get student on the basis of his/her id
     @GetMapping("/students/{id}")
 
-    public Studentdto getStudentById(@PathVariable long id){
-        return studentService.getStudentById(id);
+    public ResponseEntity<Studentdto> getStudentById(@PathVariable Long id){
+        return ResponseEntity.ok(studentService.getStudentById(id));
+    }
+
+    // creating new Student
+    @PostMapping("/AddStudent")
+    public ResponseEntity<Studentdto>AddStudent(@RequestBody AddStudentDto addStudentDto){
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(studentService.AddStudent(addStudentDto));
+
     }
 
 
