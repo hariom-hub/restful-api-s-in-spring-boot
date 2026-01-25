@@ -13,6 +13,7 @@ import java.util.List;
 
 @RestController
 @Controller
+//@RequestMapping("/students")
 
 //@RequiredArgsConstructor
 //@AllArgsConstructor
@@ -50,6 +51,21 @@ public class studentController {
         return ResponseEntity.status(HttpStatus.CREATED).body(studentService.AddStudent(addStudentDto));
 
     }
+
+    // delete student by it's id
+   @DeleteMapping("/students/{id}")
+    public ResponseEntity<Void> DeleteStudentById(@PathVariable Long id){
+        studentService.DeleteStudentById(id);
+        return ResponseEntity.noContent().build();
+   }
+
+    // update student
+    @PutMapping("/students/{id}")
+    public ResponseEntity<Studentdto>UpdateStudent(@PathVariable Long id,@RequestBody AddStudentDto addStudentDto){
+
+        return ResponseEntity.status(HttpStatus.OK).body(studentService.UpdateStudent(id,addStudentDto));
+    }
+
 
 
 }

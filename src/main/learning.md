@@ -10,3 +10,10 @@ helps sping-boot in converting dto(data transition object) to json
 ### @Data : annotation in lombook.data that helps to generate boilerplate code for constructor's getter(), setter, toString(), hashcode()
 ### @AllArgsConstructor : automatically creates parameterized constructor in controller
 ### ModelMapper(https://modelmapper.org)
+
+## service layer - entities -> dto 
+
+## response entity - ResponseEntity(status().body().header()) 
+### ResponseEntity helps developers to define http status of response like 200 for ok, 404 not found etc.
+### put - major changes in entity
+### patch - partial changes in entity

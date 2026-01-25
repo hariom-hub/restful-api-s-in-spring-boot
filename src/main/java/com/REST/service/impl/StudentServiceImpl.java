@@ -41,5 +41,22 @@ public class StudentServiceImpl implements StudentService {
         return modelMapper.map(student,Studentdto.class);
     }
 
+    @Override
+    public void DeleteStudentById(Long id) {
+        if(!studentRepository.existsById(id)){
+            throw new IllegalArgumentException("Student does not exists with id = "+id);
+        }
+        studentRepository.deleteById(id);
+    }
+
+    @Override
+    public Studentdto UpdateStudent(Long id, AddStudentDto addStudentDto) {
+
+        Student student = studentRepository.findById(id).orElseThrow(()->new IllegalArgumentException("no student exists with id = "+id));
+        modelMapper.map(addStudentDto,student);
+        student = studentRepository.save(student);
+        return modelMapper.map(student,Studentdto.class);
+    }
+
 
 }

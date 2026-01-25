@@ -8,4 +8,7 @@ public interface StudentService {
     List<Studentdto>getAllStudents();
     Studentdto getStudentById(Long id);
     Studentdto AddStudent(AddStudentDto addStudentDto);
+    void DeleteStudentById(Long id);
+
+    Studentdto UpdateStudent(Long id, AddStudentDto addStudentDto);
 }
