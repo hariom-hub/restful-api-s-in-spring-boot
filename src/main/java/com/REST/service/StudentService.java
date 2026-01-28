@@ -11,4 +11,5 @@ public interface StudentService {
     void DeleteStudentById(Long id);
 
     Studentdto UpdateStudent(Long id, AddStudentDto addStudentDto);
+    Studentdto UpdateStudentPartial(Long id, Map<String,Object>update);
 }

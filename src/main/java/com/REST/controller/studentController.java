@@ -4,12 +4,14 @@ import com.REST.dto.AddStudentDto;
 import com.REST.dto.Studentdto;
 import com.REST.service.StudentService;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.*;
 
 @RestController
 @Controller
@@ -46,7 +48,7 @@ public class studentController {
 
     // creating new Student
     @PostMapping("/AddStudent")
-    public ResponseEntity<Studentdto>AddStudent(@RequestBody AddStudentDto addStudentDto){
+    public ResponseEntity<Studentdto>AddStudent(@RequestBody @Valid AddStudentDto addStudentDto){
 
         return ResponseEntity.status(HttpStatus.CREATED).body(studentService.AddStudent(addStudentDto));
 
@@ -64,6 +66,12 @@ public class studentController {
     public ResponseEntity<Studentdto>UpdateStudent(@PathVariable Long id,@RequestBody AddStudentDto addStudentDto){
 
         return ResponseEntity.status(HttpStatus.OK).body(studentService.UpdateStudent(id,addStudentDto));
+    }
+
+    @PatchMapping("/students/{id}")
+    public ResponseEntity<Studentdto>PartialUpdateStudent(@PathVariable Long id, @RequestBody Map<String,Object> update){
+
+        return ResponseEntity.status(HttpStatus.OK).body(studentService.UpdateStudentPartial(id,update));
     }
 
 
