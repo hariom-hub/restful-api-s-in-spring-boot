@@ -20,6 +20,8 @@ import java.util.*;
 //@RequiredArgsConstructor
 //@AllArgsConstructor
 
+    // constructor injection
+
 public class studentController {
 
     //    private final StudentRepository studentRepository;
