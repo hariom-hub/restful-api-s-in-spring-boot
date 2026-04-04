@@ -17,3 +17,7 @@ helps sping-boot in converting dto(data transition object) to json
 ### ResponseEntity helps developers to define http status of response like 200 for ok, 404 not found etc.
 ### put - major changes in entity
 ### patch - partial changes in entity
+
+**jpa repository working**
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8b24d7fc-417b-47ef-aa09-adc28878a931" />
+
