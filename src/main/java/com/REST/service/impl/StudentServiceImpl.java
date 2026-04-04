@@ -80,7 +80,7 @@ public class StudentServiceImpl implements StudentService {
                     student.setEducation((String) value);
                     break;
                 default:
-                    throw new IllegalArgumentException("Filed is not supported.");
+                    throw new IllegalArgumentException("Field is not supported.");
             }
         });
         Student updatedStudent = studentRepository.save(student);
